@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NESVIZH PULSE — Smart Tourism &amp; City Map Dashboard</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Левая навигация -->
+    <aside class="sidebar">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div class="brand">
+          <div class="brand-dot" style="flex-shrink:0;"></div>
+          <div>
+            <h1>NESVIZH <span>PULSE</span></h1>
+            <p>Smart Tourism &amp; City Telemetry</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:4px;flex-shrink:0;">
+          <button class="lang-btn active" data-lang="en" style="padding:5px 8px;border-radius:7px;border:1px solid rgba(255,214,0,0.4);background:rgba(255,214,0,0.14);color:#FFD600;font-weight:700;font-size:11px;cursor:pointer;">EN</button>
+          <button class="lang-btn" data-lang="ru" style="padding:5px 8px;border-radius:7px;border:1px solid rgba(255,255,255,0.1);background:transparent;color:#8B90A0;font-weight:700;font-size:11px;cursor:pointer;">RU</button>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="map-view">
+          <span class="nav-icon">◈</span> Live City Map
+        </button>
+        <button class="nav-btn" data-tab="ai-planner">
+          <span class="nav-icon">✦</span> AI Route Builder
+        </button>
+        <button class="nav-btn" data-tab="analytics-view">
+          <span class="nav-icon">▤</span> Visitor Analytics
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="status-row">
+          <span class="pulse-indicator"></span>
+          <span>Live Telemetry • Nesvizh, BY</span>
+        </div>
+        <div class="kpi-mini-grid">
+          <div>
+            <small>Active Visitors</small>
+            <strong>1,420</strong>
+          </div>
+          <div>
+            <small>Avg. Load</small>
+            <strong class="accent">64%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>Product &amp; AI Prototype by</span>
+        <a href="https://vladsivenkov.com" target="_blank" rel="noopener noreferrer">Vladislav Sivenkov ↗</a>
+      </div>
+    </aside>
+
+    <!-- Основная рабочая область -->
+    <main class="main-stage">
+      <!-- ЭКРАН 1: ИНТЕРАКТИВНАЯ КАРТА -->
+      <section id="map-view" class="screen active">
+        <header class="topbar">
+          <div>
+            <h2>Interactive Cultural Map</h2>
+            <p>Real-time crowd density, audio guides &amp; historical landmarks</p>
+          </div>
+          <div class="filter-pills">
+            <button class="pill active" data-filter="all">All Spots (6)</button>
+            <button class="pill" data-filter="heritage">Heritage</button>
+            <button class="pill" data-filter="park">Parks &amp; Nature</button>
+            <button class="pill" data-filter="gastro">Gastro &amp; Rest</button>
+          </div>
+        </header>
+
+        <div class="map-workspace">
+          <div id="nesvizh-map"></div>
+
+          <!-- Всплывающая карточка выбранной локации -->
+          <div class="spot-drawer" id="spot-drawer">
+            <div class="drawer-badge" id="drawer-category">HERITAGE</div>
+            <h3 id="drawer-title">Nesvizh Castle (Radziwill Palace)</h3>
+            <p id="drawer-desc">16th-century UNESCO World Heritage residential castle surrounded by defensive moats and landscaped parks.</p>
+            
+            <div class="drawer-metrics">
+              <div class="metric-box">
+                <span>Crowd Load</span>
+                <strong id="drawer-load">72% • Moderate</strong>
+              </div>
+              <div class="metric-box">
+                <span>Est. Visit</span>
+                <strong id="drawer-time">90–120 min</strong>
+              </div>
+            </div>
+
+            <div class="drawer-actions">
+              <button class="btn-primary" id="add-to-route-btn">+ Add to AI Route</button>
+              <button class="btn-secondary" id="focus-spot-btn">Center Map</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН 2: AI-КОНСТРУКТОР МАРШРУТОВ -->
+      <section id="ai-planner" class="screen">
+        <header class="topbar">
+          <div>
+            <h2>AI Smart Route Builder</h2>
+            <p>Personalized walking itineraries based on crowd load &amp; available time</p>
+          </div>
+        </header>
+
+        <div class="planner-grid">
+          <div class="panel-box">
+            <h3>Configure Your Visit</h3>
+            <label class="field-label">Available Time: <strong id="duration-val">3 Hours</strong></label>
+            <input type="range" id="duration-slider" min="1" max="6" value="3" class="range-input" />
+
+            <label class="field-label">Pace &amp; Interest</label>
+            <div class="mode-selector">
+              <button class="mode-btn active" data-mode="classic">Classic Highlights</button>
+              <button class="mode-btn" data-mode="relaxed">Parks &amp; Slow Walk</button>
+              <button class="mode-btn" data-mode="fast">Express 90m</button>
+            </div>
+
+            <button class="btn-primary full-width" id="generate-route-btn">✦ Generate Optimal AI Route</button>
+          </div>
+
+          <div class="panel-box">
+            <div class="route-header">
+              <h3>Recommended Itinerary</h3>
+              <span class="badge-yellow" id="route-summary">4 Stops • 3.2 km</span>
+            </div>
+            <div class="timeline" id="route-timeline"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЭКРАН 3: АНАЛИТИКА И ДАШБОРД -->
+      <section id="analytics-view" class="screen">
+        <header class="topbar">
+          <div>
+            <h2>City &amp; Tourism Telemetry</h2>
+            <p>B2B / Municipal dashboard for managing tourist flow &amp; infrastructure load</p>
+          </div>
+        </header>
+
+        <div class="kpi-cards">
+          <div class="kpi-card">
+            <span>Weekly Visitors</span>
+            <strong>18,640</strong>
+            <small class="up">+14.2% vs last week</small>
+          </div>
+          <div class="kpi-card">
+            <span>Peak Hours</span>
+            <strong>13:00 – 16:00</strong>
+            <small>Castle Courtyard &amp; Town Hall</small>
+          </div>
+          <div class="kpi-card">
+            <span>AI Route Adoption</span>
+            <strong>41.8%</strong>
+            <small class="up">+8.5% crowd balancing</small>
+          </div>
+          <div class="kpi-card">
+            <span>Avg. Stay Duration</span>
+            <strong>4h 15m</strong>
+            <small class="up">+35 min with audio guide</small>
+          </div>
+        </div>
+
+        <div class="panel-box chart-panel">
+          <div class="route-header">
+            <h3>Hourly Visitor Load Distribution</h3>
+            <span class="muted">Real-time sensor &amp; ticket aggregation</span>
+          </div>
+          <div class="bar-chart" id="bar-chart"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>
