@@ -1,6 +1,7 @@
 # NESVIZH PULSE — Smart Tourism & City Telemetry Platform
 
-**Live Demo:** [https://github.io](https://github.io)  
+**Live Demo:** [https://sivla7.github.io/nesvizh-smart-map/](https://sivla7.github.io/nesvizh-smart-map/)
+ 
 **Author & Product Lead:** [Vladislav Sivenkov](https://vladsivenkov.com)
 
 ## Overview
