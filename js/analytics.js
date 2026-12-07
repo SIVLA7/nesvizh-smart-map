@@ -97,7 +97,7 @@ function renderChart() {
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns: 1.4fr 1fr;gap:20px;flex:1;">
+    <div class="analytics-bottom-grid">
       <div class="panel-box chart-panel">
         <div class="route-header">
           <h3>${isRu ? 'Динамика потока туристов' : 'Visitor Flow Distribution'}</h3>

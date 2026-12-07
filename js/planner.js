@@ -11,7 +11,7 @@ function initPlanner() {
       </div>
     </header>
 
-    <div class="planner-grid" style="grid-template-columns: 360px 1fr;">
+    <div class="planner-grid">
       <div class="panel-box" style="display:flex;flex-direction:column;gap:14px;">
         <h3>${isRu ? 'Параметры маршрута' : 'Route Parameters'}</h3>
         
