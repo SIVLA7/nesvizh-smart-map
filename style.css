@@ -583,3 +583,133 @@ body {
     margin-top: 12px;
   }
 }
+
+
+
+/* =========================================================
+   УЛУЧШЕННАЯ ТЕЛЕМЕТРИЯ И МОБИЛЬНЫЙ АДАПТИВ (NESVIZH PULSE)
+   ========================================================= */
+.sidebar-card {
+  padding: 18px 16px;
+}
+
+.status-row {
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.kpi-mini-grid {
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.kpi-mini-grid > div:first-child {
+  padding-right: 10px;
+  border-right: 1px solid var(--border);
+}
+
+.kpi-mini-grid small {
+  font-size: 12px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+
+.kpi-mini-grid strong {
+  font-size: 20px;
+}
+
+.btn-primary.full-width {
+  flex: 0 0 auto;
+  width: 100%;
+  min-height: 44px;
+}
+
+.planner-grid {
+  grid-template-columns: 360px 1fr;
+  align-items: start;
+}
+
+.analytics-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 18px 16px;
+    gap: 16px;
+  }
+
+  .main-stage {
+    padding: 18px 16px 36px;
+    overflow-y: visible;
+    min-width: 0;
+  }
+
+  .screen.active {
+    height: auto;
+  }
+
+  .map-workspace {
+    height: 440px;
+    min-height: 440px;
+  }
+
+  #map-viewport > div:first-of-type {
+    left: 12px !important;
+    right: 12px !important;
+    top: 12px !important;
+    width: auto !important;
+  }
+
+  .spot-drawer {
+    position: static;
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  .planner-grid,
+  .kpi-cards,
+  .analytics-bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .panel-box {
+    padding: 16px;
+    min-width: 0;
+  }
+
+  .timeline-item {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .bar-chart {
+    gap: 8px;
+    height: 180px;
+  }
+}
+
+
