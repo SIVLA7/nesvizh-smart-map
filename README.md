@@ -1,8 +1,10 @@
 # NESVIZH PULSE — Smart Tourism & City Telemetry Platform
 
-**Live Demo:** [https://sivla7.github.io/nesvizh-smart-map/](https://sivla7.github.io/nesvizh-smart-map/)
- 
-**Author & Product Lead:** [Vladislav Sivenkov](https://vladsivenkov.com)
+* **Live Prototype:** [sivla7.github.io/nesvizh-smart-map](https://sivla7.github.io/nesvizh-smart-map/)
+* **Full Product Case Study:** [vladsivenkov.com/project-nesvizh.html](https://vladsivenkov.com/project-nesvizh.html)
+* **Author & Product Lead:** Vladislav Sivenkov
+
+
 
 ## Overview
 **NESVIZH PULSE** is an interactive dual-purpose product prototype combining a **B2C AI Tourist Guide** and a **B2B Municipal Telemetry Dashboard** for the historic city of Nesvizh (UNESCO World Heritage site).
